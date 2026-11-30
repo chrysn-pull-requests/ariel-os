@@ -204,8 +204,8 @@ mod over_uart {
 
     #[ariel_os_macros::task(autostart, peripherals)]
     async fn pass_on_uart(peripherals: UartPeripherals) -> ! {
-        static RX_BUF: ConstStaticCell<[u8; 16]> = ConstStaticCell::new([0; 16]);
-        static TX_BUF: ConstStaticCell<[u8; 16]> = ConstStaticCell::new([0; 16]);
+        static RX_BUF: ConstStaticCell<[u8; 8192]> = ConstStaticCell::new([0; 8192]);
+        static TX_BUF: ConstStaticCell<[u8; 8192]> = ConstStaticCell::new([0; 8192]);
         let rx_buf = RX_BUF.take();
         let tx_buf = TX_BUF.take();
 
@@ -257,7 +257,7 @@ pub static SLIPMUX2IP: Channel<
     embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex,
     SingleBuffer,
     // FIXME: Any reason to use more?
-    1,
+    4,
 > = Channel::new();
 /// Like `COAP2SLIPMUX`, but for IP.
 ///
@@ -267,7 +267,7 @@ pub static SLIPMUX2IP: Channel<
 pub static IP2SLIPMUX: Channel<
     embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex,
     SingleBuffer,
-    1,
+    4,
 > = Channel::new();
 
 /// Decodes frames from a slipmux peer, and sends them to the relevant tasks for further
